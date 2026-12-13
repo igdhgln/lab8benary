@@ -43,23 +43,12 @@ static Elm *insert_node(Elm *n, int x)
         return n;
 }
 
-/*
-  `ptree`-ийн зааж байгаа модонд `x` утгыг оруулна.
-  Оруулахдаа хоёртын хайлтын модны зарчмаар оруулах бөгөөд оруулсан
-  байрлалаас дээшхи өвөг эцгийн `len`, `height` утгууд өөрчлөгдөнө.
-  Мод хоосон байсан бол `ptree->root` хаяг өөрчлөгдөж шинээр орсон оройг заана.
- */
 void bs_put(BST *ptree, int x)
 {
         if (!ptree) return;
         ptree->root = insert_node(ptree->root, x);
 }
 
-/*
-  `ptree`-ийн зааж байгаа модноос `x` утгыг хайн олдсон оройн `Elm*` хаягийг буцаана.
-  Олдохгүй бол `NULL` хаягийг буцаана.
-  Мод дандаа ялгаатай элементүүд хадгална гэж үзэж болно.
- */
 Elm *bs_get(const BST *ptree, int x)
 {
         if (!ptree) return NULL;
@@ -123,20 +112,12 @@ static Elm *del_node(Elm *n, int x)
         return n;
 }
 
-/*
-  Устгах функц: ХХМноос `x` утгыг хайж олоод устгана.
-  Олдохгүй бол юу ч хийхгүй.
- */
 void bs_del(BST *ptree, int x)
 {
         if (!ptree || !ptree->root) return;
         ptree->root = del_node(ptree->root, x);
 }
 
-/*
-  Хамгийн багыг устгах функц: ХХМноос хамгийг бага утгыг нь устгах функц.
-  Устгасан утгыг буцаана.
- */
 int bs_delMin(BST *ptree)
 {
         if (!ptree || !ptree->root) return 0;
@@ -153,9 +134,6 @@ static void inorder_node(const Elm *n)
         inorder_node(n->R);
 }
 
-/*
-  ХХМыг inorder дарааллаар, нэг мөрөнд нэг утга хэвлэнэ.
- */
 void bs_inorder(const BST *ptree)
 {
         if (!ptree) return;
@@ -174,23 +152,12 @@ static int rank_node(const Elm *n, int x)
         }
 }
 
-/*
-  ХХМноос `x` утгаас эрс бага буюу тэнцүү байх хэдэн орой байгааг олж буцаана.
-  Өөрөөр хэлбэл хоёртын хайлтын модны утгуудыг өсөх дарааллаар байрлуулбал
-  `x`-ийг оролцуулаад өмнө хэдэн тоо байх вэ? гэсэн үг.
-  `x` утга заавал модонд байх албагүй.
- */
 int bs_rank(const BST *ptree, int x)
 {
         if (!ptree) return 0;
         return rank_node(ptree->root, x);
 }
 
-/*
-  ХХМноос `x` утгатай оройг хайж олоод, тухайн оройд суурилсан
-  дэд модонд хэдэн орой байгааг олж буцаана.
-  Олдохгүй бол -1-ийг буцаана.
- */
 int bs_size(const BST *ptree, int x)
 {
         Elm *n = bs_get(ptree, x);
@@ -206,10 +173,6 @@ static Elm *floor_node(Elm *n, int x)
         return right ? right : n;
 }
 
-/*
-  XXMноос `x`-ээс бага буюу тэнцүү байх хамгийн их утгын `Elm *` хаягийг олж буцаана.
-  Олдохгүй бол `NULL` хаягийг буцаана.
- */
 Elm *bs_floor(const BST *ptree, int x)
 {
         if (!ptree) return NULL;
@@ -225,8 +188,14 @@ static Elm *ceil_node(Elm *n, int x)
         return left ? left : n;
 }
 
-/*
-  XXMноос `x`-ээс их буюу тэнцүү байх хамгийн бага утгын `Elm *` хаягийг олж буцаана.
-  Олдохгүй бол `NULL` хаягийг буцаана.
- */
-Elm *
+Elm *bs_ceiling(const BST *ptree, int x)
+{
+        if (!ptree) return NULL;
+        return ceil_node(ptree->root, x);
+}
+
+int bs_height(const BST *ptree, int x)
+{
+        Elm *n = bs_get(ptree, x);
+        return n ? n->height : -1;
+}
